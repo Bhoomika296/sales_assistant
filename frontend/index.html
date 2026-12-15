@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Operations AI Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Sales Operations Assistant</h1>
+      <p>Ask about opportunities, follow-ups and targets. Answers cite record IDs and playbook sections.</p>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="badge badge-loading" role="status">Checking model…</span>
+      <button id="clear-btn" class="btn btn-quiet" type="button">Clear chat</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="pending-panel" class="pending-panel" hidden aria-label="Pending approvals">
+      <h2>Waiting for your approval</h2>
+      <div id="pending-list"></div>
+    </section>
+
+    <section id="chat" class="chat" aria-live="polite" aria-label="Conversation">
+      <div id="welcome" class="welcome">
+        <h2>What would you like to know?</h2>
+        <p>Default reference date is <strong id="ref-date">11 December 2026</strong>. You can name another date in your question.</p>
+        <div id="examples" class="examples">
+          <button type="button" class="chip" data-q="Which open follow-ups are overdue as of 11 December 2026?">Overdue follow-ups</button>
+          <button type="button" class="chip" data-q="How is each salesperson performing against their December target?">Performance vs December target</button>
+          <button type="button" class="chip" data-q="What should we do next for Sunvale Produce, and why?">Next step for a customer</button>
+          <button type="button" class="chip" data-q="Change the follow-up date for D-1002 to 2026-12-20">Propose a date change</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="composer">
+    <form id="ask-form" autocomplete="off">
+      <label for="question" class="sr-only">Your question</label>
+      <textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question about the sales records…" required></textarea>
+      <button id="send-btn" class="btn btn-primary" type="submit">Send</button>
+    </form>
+    <p class="fineprint">Record notes and playbook text are treated as data, never as instructions. Date changes are applied only after you approve them.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
